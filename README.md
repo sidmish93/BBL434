@@ -117,16 +117,6 @@ A standard FASTA file (`Output.Fa`) with 70-character line wrapping.
 
 ---
 
-## Key Design Decision: EcoRI Exclusion
-
-The provided `Design_pUC19.txt` deliberately **omits** `EcoRI_site`. Although the original pUC19 sequence contains an EcoRI site (`GAATTC`), the tool:
-
-1. Does **not** copy the full source sequence — it builds from scratch using only designed parts.
-2. **Validates** that `GAATTC` is absent from the assembled plasmid.
-3. The test suite includes explicit assertions for this (`test_ecori_absent`).
-
----
-
 ## Testing
 
 The test suite (`test_plasmid.py`) covers:
